@@ -1,0 +1,34 @@
+{
+  "version": 8,
+  "name": "Cached Vector Tiles",
+  "sources": {
+    "cached-vector-tiles": {
+      "type": "vector",
+      "tiles": ["/map_tiles/{z}/{x}/{y}.pbf"],
+      "minzoom": 0,
+      "maxzoom": 16
+    },
+    "osm-raster": {
+      "type": "raster",
+      "tiles": ["https://tile.openstreetmap.org/{z}/{x}/{y}.png"],
+      "tileSize": 256,
+      "attribution": "© OpenStreetMap contributors"
+    }
+  },
+  "sprite": "/static/sprites/sprite",
+  "glyphs": "/static/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": { "background-color": "#eef2ff" }
+    },
+    {
+      "id": "osm-basemap",
+      "type": "raster",
+      "source": "osm-raster",
+      "minzoom": 0,
+      "maxzoom": 19
+    }
+  ]
+}
